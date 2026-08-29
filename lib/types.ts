@@ -1,3 +1,9 @@
-export type Category = "Fashion" | "Sneakers" | "Electronics" | "Gaming" | "Beauty" | "Home" | "Luxury" | "Gadgets";
-export type Product = { id: string; name: string; category: Category; price: number; image: string; description: string; why: string; merchant: string; merchantUrl: string; affiliateUrl: string; couponCode?: string; isAffiliate: boolean; isFeatured: boolean; addedAt: number };
+export type ItemType = "product" | "flight" | "hotel" | "restaurant" | "food" | "movie" | "event" | "experience";
+export type CategoryGroup = "Shopping" | "Travel" | "Food" | "Entertainment" | "Experiences";
+export type ItemCategory = "Electronics" | "Fashion" | "Shoes" | "Beauty" | "Home" | "Gaming" | "Sports" | "Accessories" | "Flights" | "Hotels" | "Vacation" | "Activities" | "Food delivery" | "Restaurants" | "Fine dining" | "Cafes" | "Movies" | "Concerts" | "Events" | "Sports events" | "Theme parks" | "Spa" | "Adventure" | "Luxury experiences" | "Car experiences";
+export type Category = ItemCategory;
+export type FaltuItem = { id: string; name: string; category: ItemCategory; group: CategoryGroup; subcategory: string; type: ItemType; price: number; image: string; description: string; provider: string; realUrl?: string; affiliateUrl?: string; externalProductId?: string; isReal?: boolean; imageVerified?: boolean; tags: string[]; isFeatured?: boolean; addedAt: number };
+export type Product = FaltuItem;
 export type Coupon = { id: string; title: string; code: string; note: string };
+export type ChallengeType = "budget" | "no-budget";
+export type Challenge = { id: string; title: string; shortDescription: string; description: string; budget?: number; allowedCategories: ItemCategory[]; challengeType: ChallengeType; cover: string; emoji: string; scoring: "fill-budget" | "biggest-total"; active?: boolean };

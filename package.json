@@ -6,9 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "seed:supabase": "tsx scripts/seed-supabase.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.112.4",
     "@types/node": "22.10.2",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
@@ -22,6 +24,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.3.3",
     "postcss": "8.4.49",
-    "tailwindcss": "3.4.17"
+    "tailwindcss": "3.4.17",
+    "tsx": "^4.23.12"
   }
 }

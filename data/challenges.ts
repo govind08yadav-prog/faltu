@@ -1,0 +1,20 @@
+import { Challenge } from "@/lib/types";
+import { categoryGroups } from "./products";
+
+const travel = ["Flights", "Hotels", "Vacation", "Activities"] as const;
+const food = ["Food delivery", "Restaurants", "Fine dining", "Cafes"] as const;
+const entertainment = ["Movies", "Concerts", "Events", "Sports events"] as const;
+const experiences = ["Theme parks", "Spa", "Adventure", "Luxury experiences", "Car experiences"] as const;
+const shopping = categoryGroups.Shopping;
+
+export const challenges: Challenge[] = [
+  { id:"dream-weekend", title:"Build Your Dream Weekend", shortDescription:"You have ₹1 lakh. Plan the most ridiculous weekend possible.", description:"Pick your stay, meals, tickets and a little unnecessary shopping. Make it count.", budget:100000, allowedCategories:[...travel,...food,...entertainment,...shopping], challengeType:"budget", scoring:"fill-budget", cover:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85", emoji:"🔥", active:true },
+  { id:"billionaire-breakfast", title:"Billionaire Breakfast", shortDescription:"Build a ₹50,000 luxury morning.", description:"Caviar taste is optional. A very dramatic breakfast is not.", budget:50000, allowedCategories:[...food,"Spa","Luxury experiences","Accessories"], challengeType:"budget", scoring:"fill-budget", cover:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=85", emoji:"🥐" },
+  { id:"perfect-date", title:"Perfect Date", shortDescription:"Plan a ₹25,000 date with zero awkwardness.", description:"Food, a gift, a movie, an experience—your fictional romance has a budget.", budget:25000, allowedCategories:[...food,"Movies","Events","Activities","Accessories","Fashion"], challengeType:"budget", scoring:"fill-budget", cover:"https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1600&q=85", emoji:"💘" },
+  { id:"dream-vacation", title:"Dream Vacation", shortDescription:"₹2 lakh for your main-character holiday.", description:"Flights, hotels and experiences. Build the itinerary people screenshot.", budget:200000, allowedCategories:[...travel,...food,...experiences], challengeType:"budget", scoring:"fill-budget", cover:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=85", emoji:"✈️" },
+  { id:"shopping-spree", title:"Ultimate Shopping Spree", shortDescription:"₹5 lakh across every shopping obsession.", description:"There is no delivery truck. There is only the dopamine.", budget:500000, allowedCategories:[...shopping], challengeType:"budget", scoring:"fill-budget", cover:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=85", emoji:"🛍️" },
+  { id:"party-year", title:"Party of the Year", shortDescription:"Spend ₹1 lakh on the group chat’s best night.", description:"Bring the food, tickets and the questionable premium experience.", budget:100000, allowedCategories:[...food,...entertainment,...experiences], challengeType:"budget", scoring:"fill-budget", cover:"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=85", emoji:"🎉" },
+  { id:"faltu-millionaire", title:"Faltu Millionaire", shortDescription:"Spend as much as possible without crossing ₹10 lakh.", description:"The original oversized challenge, now just one flavour of Faltu.", budget:1000000, allowedCategories:Object.values(categoryGroups).flat(), challengeType:"budget", scoring:"fill-budget", cover:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=85", emoji:"💸" },
+  { id:"no-budget", title:"No Budget Faltu", shortDescription:"Build the most ridiculous collection possible.", description:"No ceiling. No restraint. Just immaculate fictional taste.", allowedCategories:Object.values(categoryGroups).flat(), challengeType:"no-budget", scoring:"biggest-total", cover:"https://images.unsplash.com/photo-1519608487953-e999c86e7450?auto=format&fit=crop&w=1600&q=85", emoji:"🪩" },
+];
+export const todaysChallenge = challenges[0];
